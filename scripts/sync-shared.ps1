@@ -32,7 +32,8 @@ $shared = @(
     "src/main/resources/assets/headware/lang",
     "src/client/java/com/headware/client/EarConfig.java",
     "src/client/java/com/headware/client/EarState.java",
-    "src/client/java/com/headware/client/EditorServer.java"
+    "src/client/java/com/headware/client/EditorServer.java",
+    "scripts"
 )
 
 function Get-RepoRoot {
@@ -76,12 +77,13 @@ if ($DryRun) {
 Invoke-Git -Repo $repo -Arguments (@("checkout", $From, "--") + $shared) | Out-Null
 Invoke-Git -Repo $repo -Arguments (@("add", "--") + $shared) | Out-Null
 
-$status = (& git -C $repo status --short) -join "`n"
-if (-not $status.Trim()) {
+$staged = (& git -C $repo diff --cached --name-only) -join ""
+if (-not $staged) {
     Write-Host "nothing to sync - already up to date"
     return
 }
 
+$status = (& git -C $repo status --short -- $shared) -join "`n"
 Write-Host $status
 
 if ($Commit) {
