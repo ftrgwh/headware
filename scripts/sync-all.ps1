@@ -76,9 +76,12 @@ foreach ($target in $targets) {
     Write-Host ""
     Write-Host "=== $($target.Branch)  ($($target.Path))" -ForegroundColor Cyan
 
-    $script = Join-Path $target.Path "scripts/sync-shared.ps1"
+    # Run the *current* copy of sync-shared.ps1 (this worktree's), pointed at the
+    # target; otherwise a version directory still running an older copy of the
+    # script would sync by the old rules.
+    $script = Join-Path $PSScriptRoot "sync-shared.ps1"
     if (-not (Test-Path $script)) {
-        Write-Warning "no scripts/sync-shared.ps1 in this worktree; skipping"
+        Write-Warning "sync-shared.ps1 not found next to sync-all.ps1"
         $failed++
         continue
     }
@@ -93,10 +96,10 @@ foreach ($target in $targets) {
 
     try {
         if ($DryRun) {
-            & $script -From $From -DryRun
+            & $script -Repo $target.Path -From $From -DryRun
         }
         else {
-            & $script -From $From -Commit
+            & $script -Repo $target.Path -From $From -Commit
         }
     }
     catch {

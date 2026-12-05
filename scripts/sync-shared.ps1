@@ -16,10 +16,15 @@
 
 .EXAMPLE
   .\scripts\sync-shared.ps1 -From main -Commit
+
+.EXAMPLE
+  # used by sync-all.ps1: sync some other worktree from this copy of the script
+  .\scripts\sync-shared.ps1 -Repo D:\code\Customizable-ears\versions\26.2 -Commit
 #>
 [CmdletBinding()]
 param(
     [string]$From = "main",
+    [string]$Repo = "",
     [switch]$Commit,
     [switch]$DryRun
 )
@@ -61,7 +66,7 @@ function Invoke-Git {
     return $output
 }
 
-$repo = Get-RepoRoot
+$repo = if ($Repo) { (Resolve-Path $Repo).Path } else { Get-RepoRoot }
 
 if (-not (& git -C $repo rev-parse --verify --quiet $From)) {
     throw "Branch '$From' does not exist in $repo"
