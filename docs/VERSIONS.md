@@ -25,6 +25,7 @@ D:\code\Customizable-ears\
 | `new-version.ps1 <mc>` | `Headware\` | 建分支 `mc/<mc>` + worktree 到 `versions\<mc>`，改写 `gradle.properties`、`build.gradle`（Loom / Java）、`gradle-wrapper.properties` 的 Gradle 版本，然后提交 |
 | `sync-shared.ps1` | 任意版本目录 | 从 main 拉取共享文件（编辑器 web、内置模型、语言、`EarConfig`/`EarState`/`EditorServer`、`scripts/`）+ 提交 |
 | `sync-all.ps1` | `Headware\` | 对 `versions\*` 里每个 worktree 依次执行上面的同步 |
+| `idea-init.ps1` | 任意版本目录 | 把可移植的 IntelliJ 配置（JDK 25、Gradle JVM 25、`Minecraft Client` 运行配置）写进 `.idea/`，`.idea` 不入库所以每个新目录要跑一次 |
 
 共享清单里**故意排除**了 `EarModel.java`、`EarRenderLayer.java`、`HeadwareClient.java`、`EditorCommand.java`——这 4 个文件是版本适配层，必须各版本自己改。
 
@@ -119,3 +120,47 @@ cd D:\code\Customizable-ears\versions\1.21.8
 
 26.2 的移植实际只需要改上面这一行：`EarModel`、`EarRenderLayer`、`HeadwareClient`、`EditorServer`、
 `EarConfig`、`EarState` **全部原样编译通过**，`editor.js` 等前端资源零改动。
+
+## 9. 在 IntelliJ IDEA 里切换版本
+
+原则：**一个版本 = 一个 IDEA 窗口**。不要在一个窗口里换 `gradle.properties` 的版本号，那样会让目录名、分支名、实际编译目标三者不一致，而且要重下 Minecraft、重建索引。
+
+### 9.1 新版本目录的一次性配置
+
+```powershell
+cd D:\code\Customizable-ears\versions\26.2
+.\scripts\idea-init.ps1          # 写 .idea：JDK 25 / Gradle JVM 25 / Minecraft Client 运行配置
+```
+
+然后 `File > Open > D:\code\Customizable-ears\versions\26.2`，等 Gradle import 结束，
+Run 配置里直接就有 **Minecraft Client**（等价于 `:runClient`）。
+
+`.idea/` 在 `.gitignore` 里，所以每个 worktree 都要跑一次；`idea-init.ps1` 只覆盖那 5 个可移植文件，
+不会碰 `workspace.xml` 和你自己的运行配置。
+
+### 9.2 日常切换
+
+| 想做的事 | 操作 |
+| --- | --- |
+| 换到另一个版本改代码 | `Ctrl+Alt+W` 打开 Recent Projects，或任务栏窗口切换；也可以 `idea64.exe D:\code\Customizable-ears\versions\1.21.8` 起一个新窗口 |
+| 跑某个版本的游戏 | 该窗口里 Run `Minecraft Client`（每个版本有自己的 `run/`，可以同时开两个客户端） |
+| 改了编辑器前端要同步到所有版本 | 终端跑 `.\scripts\sync-all.ps1`，然后各窗口接受 "Files changed on disk" 提示（或 `File > Reload from Disk`） |
+| 只想看某个版本的 Gradle 任务 | 右侧 Gradle 面板 → `fabric` → `runClient` / `build` |
+
+### 9.3 每个窗口必须对上的三项
+
+| 设置 | 位置 | 值 |
+| --- | --- | --- |
+| Gradle JVM | Settings → Build, Execution, Deployment → Build Tools → Gradle | **25**（Loom 1.18 在更低版本直接加载失败） |
+| Project SDK | File → Project Structure → Project | **25** |
+| 编码 | Settings → Editor → File Encodings | UTF-8（`gradle.properties` 已带 `-Dfile.encoding=UTF-8`） |
+
+`idea-init.ps1` 会写好前两项；只有当本机 IDEA 里没注册名为 `25` 的 SDK 时才需要手动改一次。
+
+### 9.4 已知的坑
+
+1. **不要在同一窗口 attach 两个 worktree**：两个 Gradle 项目会抢同一个索引和 daemon，改哪边都慢。
+2. 每个窗口有独立索引，2 个版本窗口大约占 4–6 GB 内存；旧版本可用 `File > Invalidate Caches` 释放。
+3. 外部脚本（`sync-all`、`git checkout`）改了文件后，IDEA 可能仍显示旧内容——以磁盘为准，`File > Reload from Disk`。
+4. 版本目录里**别执行** `git checkout main` / `git switch mc/<其它版本>`，那会让目录名和实际分支错位；版本切换交给 `git worktree`。
+5. 首次 Open 新目录时 IDEA 会自动跑 Gradle import，此时可能弹 "Trust Project"，选 Trust；否则 run 配置不生成。
