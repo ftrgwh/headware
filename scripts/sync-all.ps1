@@ -31,7 +31,8 @@ $sharedPrefixes = @(
     "src/client/java/com/headware/client/EarConfig.java",
     "src/client/java/com/headware/client/EarState.java",
     "src/client/java/com/headware/client/EditorServer.java",
-    "scripts"
+    "scripts",
+    "docs"
 )
 
 function Get-RepoRoot {

@@ -101,9 +101,21 @@ cd D:\code\Customizable-ears\versions\1.21.8
 
 ## 7. 版本台账
 
-| 目录 | 分支 | MC | Java | 状态 |
-| --- | --- | --- | --- | --- |
-| `Headware\` | `main` | 26.3 | 25 | 当前主线 |
-| `versions\<mc>\` | `mc/<mc>` | 新建时指定 | 新建时指定 | 新增后自行填写 |
+| 目录 | 分支 | MC | Java | Loader / fabric-api | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| `Headware\` | `main` | 26.3 | 25 | 0.19.5 / 0.161.0+26.3 | 当前主线 |
+| `versions\26.2\` | `mc/26.2` | 26.2 | 25 | 0.20.1 / 0.161.1+26.2 | 已编译通过（2026-12-05） |
 
 添加新版本后请在这里补一行，方便下次知道哪个版本改过什么。
+
+## 8. 已知版本差异
+
+只记录**跨版本行为不同**的地方；没列出的部分说明两个版本 API 一致。
+
+| 位置 | 26.2 | 26.3+ | 处理 |
+| --- | --- | --- | --- |
+| 打开系统浏览器 `EditorCommand.open()` | `net.minecraft.util.Util.getPlatform().openUri(uri)` | `com.mojang.blaze3d.Blaze3D.openUri(uri)` | 各版本各写一行，不要同步该文件 |
+| 渲染层注册 / 渲染管线 / 模型类 | 与 26.3 一致 | 一致 | 无需改动 |
+
+26.2 的移植实际只需要改上面这一行：`EarModel`、`EarRenderLayer`、`HeadwareClient`、`EditorServer`、
+`EarConfig`、`EarState` **全部原样编译通过**，`editor.js` 等前端资源零改动。
