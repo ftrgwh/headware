@@ -8,6 +8,18 @@ player's head — the top face and all four sides — designed in a 3D web edito
 The code is split into a shared `common/` module and one Gradle module per
 Minecraft version (`v26.3/`, `v26.2/`).
 
+## Versions
+
+The `main` branch contains both versions. Browse one directly:
+
+| Minecraft | Source |
+| --- | --- |
+| 26.3 | [v26.3/](v26.3/) |
+| 26.2 | [v26.2/](v26.2/) |
+
+GitHub's branch selector only switches branches and tags; the links above open
+each version's directory.
+
 ## Build Process
 
 Requires JDK 25 (Loom 1.18 will not load on an older JVM). Point Gradle at a

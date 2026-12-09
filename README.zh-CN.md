@@ -6,6 +6,17 @@
 
 代码分为共享的 `common/` 模块，以及每个 Minecraft 版本一个 Gradle 模块（`v26.3/`、`v26.2/`）。
 
+## 版本
+
+`main` 分支同时包含两个版本，可直接进入对应目录：
+
+| Minecraft | 源码 |
+| --- | --- |
+| 26.3 | [v26.3/](v26.3/) |
+| 26.2 | [v26.2/](v26.2/) |
+
+GitHub 右上角的下拉只能切换分支/标签；上面的链接可直接打开各版本目录。
+
 ## 构建
 
 需要 JDK 25（Loom 1.18 无法在更低的 JVM 上加载）。请将 Gradle 指向 JDK 25 的安装位置 —— IDE 的 Gradle JVM 设置、`JAVA_HOME`，或 `org.gradle.java.home`。
