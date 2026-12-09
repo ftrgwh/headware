@@ -36,6 +36,12 @@
 
 第一条命令运行 26.2，第二条运行 26.4；每个 jar 支持其完整的版本范围。在 IntelliJ IDEA 中打开仓库根目录，两个范围模块会作为独立的 Gradle 模块导入，可直接从 Gradle 面板运行。
 
+## 游戏外编辑器
+
+Windows 下双击 [HeadwareEditor.bat](HeadwareEditor.bat)。需要 Python 3，会启动同一个编辑器并自动打开浏览器；Save to game 会置灰，请用 Export JSON 导出，再在游戏内 Import JSON 导入。
+
+编辑器支持 English / 中文切换，其他参数见 [tools/README.md](tools/README.md)。
+
 ## 编辑器
 
 在游戏中运行 `/hw`（或 `/hw open`），即可在默认浏览器中打开编辑器。聊天反馈中包含可点击的链接和真实 URL；当 8931 端口已被占用时，该 URL 会有所不同。

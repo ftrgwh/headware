@@ -9,52 +9,59 @@
   <body>
     <header>
       <h1>Headware</h1>
-      <label>Grid <input id="grid" type="checkbox" checked /></label>
-      <label>Mirror <input id="mirror" type="checkbox" /></label>
-      <label>Resolution
+      <label class="language">
+        <span data-i18n="language">Language</span>
+        <select id="language">
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+        </select>
+      </label>
+      <label><span data-i18n="grid">Grid</span> <input id="grid" type="checkbox" checked /></label>
+      <label><span data-i18n="mirror">Mirror</span> <input id="mirror" type="checkbox" /></label>
+      <label><span data-i18n="resolution">Resolution</span>
         <select id="resolution-select"></select>
       </label>
-      <label>Slice <input id="slice-enabled" type="checkbox" /></label>
+      <label><span data-i18n="slice">Slice</span> <input id="slice-enabled" type="checkbox" /></label>
       <input id="slice" type="range" min="-16" max="0" step="1" value="-9" />
       <span id="status"></span>
     </header>
     <main>
       <aside>
-        <button id="tool-paint" class="active" data-tool="paint">Paint</button>
-        <button id="tool-erase" data-tool="erase">Erase</button>
-        <button id="tool-add" data-tool="add">Add</button>
-        <button id="tool-pick" data-tool="pick">Pick color</button>
-        <label class="color">Color <input id="color" type="color" value="#2b2b2b" /></label>
+        <button id="tool-paint" class="active" data-tool="paint" data-i18n="paint">Paint</button>
+        <button id="tool-erase" data-tool="erase" data-i18n="erase">Erase</button>
+        <button id="tool-add" data-tool="add" data-i18n="add">Add</button>
+        <button id="tool-pick" data-tool="pick" data-i18n="pickColor">Pick color</button>
+        <label class="color"><span data-i18n="color">Color</span> <input id="color" type="color" value="#2b2b2b" /></label>
         <div id="palette"></div>
-        <button id="undo" disabled>Undo</button>
-        <button id="redo" disabled>Redo</button>
-        <button id="reset">Reset</button>
-        <button id="clear">Clear all</button>
-        <button id="save">Save to game</button>
-        <button id="export">Export JSON</button>
-        <button id="import">Import JSON</button>
+        <button id="undo" disabled data-i18n="undo">Undo</button>
+        <button id="redo" disabled data-i18n="redo">Redo</button>
+        <button id="reset" data-i18n="reset">Reset</button>
+        <button id="clear" data-i18n="clearAll">Clear all</button>
+        <button id="save" data-i18n="saveToGame">Save to game</button>
+        <button id="export" data-i18n="exportJson">Export JSON</button>
+        <button id="import" data-i18n="importJson">Import JSON</button>
         <input id="file" type="file" accept="application/json" hidden />
         <div class="config">
-          <label>Enabled <input id="enabled" type="checkbox" checked /></label>
-          <label>Self only <input id="self-only" type="checkbox" /></label>
-          <label>Distance
+          <label><span data-i18n="enabled">Enabled</span> <input id="enabled" type="checkbox" checked /></label>
+          <label><span data-i18n="selfOnly">Self only</span> <input id="self-only" type="checkbox" /></label>
+          <label><span data-i18n="distance">Distance</span>
             <span class="range-row">
               <input id="distance" type="range" min="8" max="128" step="8" value="64" />
               <output id="distance-value" for="distance">64</output>
             </span>
           </label>
-          <button id="save-config">Save settings</button>
+          <button id="save-config" data-i18n="saveSettings">Save settings</button>
         </div>
       </aside>
       <section>
         <canvas id="view"></canvas>
       </section>
       <aside class="stats">
-        <p>Drag to paint</p>
-        <p>Paint on the top and four sides, not the bottom</p>
-        <p>Add stacks a layer on the clicked face</p>
-        <p>Right-drag or middle-drag to rotate</p>
-        <p>Wheel to zoom</p>
+        <p data-i18n="dragToPaint">Drag to paint</p>
+        <p data-i18n="paintFaces">Paint on the top and four sides, not the bottom</p>
+        <p data-i18n="addStacks">Add stacks a layer on the clicked face</p>
+        <p data-i18n="rotate">Right-drag or middle-drag to rotate</p>
+        <p data-i18n="zoom">Wheel to zoom</p>
         <p id="count"></p>
         <p id="resolution"></p>
       </aside>

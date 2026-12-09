@@ -53,6 +53,149 @@ const state = {
   lastY: 0,
 }
 
+const STRINGS = {
+  en: {
+    language: 'Language',
+    grid: 'Grid',
+    mirror: 'Mirror',
+    resolution: 'Resolution',
+    slice: 'Slice',
+    paint: 'Paint',
+    erase: 'Erase',
+    add: 'Add',
+    pickColor: 'Pick color',
+    color: 'Color',
+    undo: 'Undo',
+    redo: 'Redo',
+    reset: 'Reset',
+    clearAll: 'Clear all',
+    clickAgainToClear: 'Click again to clear',
+    saveToGame: 'Save to game',
+    exportJson: 'Export JSON',
+    importJson: 'Import JSON',
+    enabled: 'Enabled',
+    selfOnly: 'Self only',
+    distance: 'Distance',
+    saveSettings: 'Save settings',
+    dragToPaint: 'Drag to paint',
+    paintFaces: 'Paint on the top and four sides, not the bottom',
+    addStacks: 'Add stacks a layer on the clicked face',
+    rotate: 'Right-drag or middle-drag to rotate',
+    zoom: 'Wheel to zoom',
+    webglUnavailable: 'WebGL is not available',
+    voxels: '{count} voxels, {faces} faces',
+    resolutionValue: 'Resolution {value}',
+    nothingToClear: 'Nothing to clear.',
+    clickAgainToClearCount: 'Click "Clear all" again to remove {count} voxels.',
+    cleared: 'Cleared {count} voxels. Ctrl+Z to undo.',
+    tooManyVoxels: 'Too many voxels to switch to resolution {value}.',
+    resolutionChanged: 'Resolution changed to {value}.',
+    savedToGame: 'Saved to the game.',
+    couldNotSave: 'Could not save: {error}',
+    couldNotReadFile: 'Could not read the file.',
+    settingsSaved: 'Settings saved.',
+    settingsSavedOffline: 'Settings applied for this preview (not written to the game).',
+    couldNotSaveSettings: 'Could not save settings: {error}',
+    couldNotLoadModel: 'Could not load the model.',
+    offlineSaveHint: 'Save to game is disabled in the external editor.',
+    offlineHint: 'External editor: changes are not written to the game. Use Export JSON.'
+  },
+  zh: {
+    language: '语言',
+    grid: '网格',
+    mirror: '镜像',
+    resolution: '分辨率',
+    slice: '切片',
+    paint: '绘制',
+    erase: '擦除',
+    add: '添加',
+    pickColor: '取色',
+    color: '颜色',
+    undo: '撤销',
+    redo: '重做',
+    reset: '重置',
+    clearAll: '清空全部',
+    clickAgainToClear: '再点一次清空',
+    saveToGame: '保存到游戏',
+    exportJson: '导出 JSON',
+    importJson: '导入 JSON',
+    enabled: '启用',
+    selfOnly: '仅自己',
+    distance: '距离',
+    saveSettings: '保存设置',
+    dragToPaint: '拖动绘制',
+    paintFaces: '可在头顶及前、后、左、右四个侧面绘制，底面不可编辑',
+    addStacks: '添加会在点击的面外侧再堆一层',
+    rotate: '右键或中键拖动旋转',
+    zoom: '滚轮缩放',
+    webglUnavailable: 'WebGL 不可用',
+    voxels: '{count} 个体素，{faces} 个面',
+    resolutionValue: '分辨率 {value}',
+    nothingToClear: '没有可清空的内容。',
+    clickAgainToClearCount: '再点一次“清空全部”以移除 {count} 个体素。',
+    cleared: '已清除 {count} 个体素，Ctrl+Z 可撤销。',
+    tooManyVoxels: '体素太多，无法切换到分辨率 {value}。',
+    resolutionChanged: '分辨率已切换为 {value}。',
+    savedToGame: '已保存到游戏。',
+    couldNotSave: '保存失败：{error}',
+    couldNotReadFile: '无法读取该文件。',
+    settingsSaved: '设置已保存。',
+    settingsSavedOffline: '设置已在本次预览中生效（未写入游戏）。',
+    couldNotSaveSettings: '保存设置失败：{error}',
+    couldNotLoadModel: '无法加载模型。',
+    offlineSaveHint: '游戏外编辑模式下不可保存到游戏。',
+    offlineHint: '游戏外编辑：修改不会写入游戏，请使用“导出 JSON”。'
+  }
+}
+
+const queryParams = new URLSearchParams(window.location.search)
+const OFFLINE = queryParams.get('offline') === '1' || queryParams.has('offline')
+
+function normalizeLanguage(value) {
+  if (!value) {
+    return ''
+  }
+  const lower = value.toLowerCase()
+  if (lower.startsWith('zh')) {
+    return 'zh'
+  }
+  if (lower.startsWith('en')) {
+    return 'en'
+  }
+  return ''
+}
+
+function initialLanguage() {
+  let stored = ''
+  try {
+    stored = localStorage.getItem('headware.lang') || ''
+  } catch (error) {
+    stored = ''
+  }
+  const saved = normalizeLanguage(stored)
+  if (saved) {
+    return saved
+  }
+  const requested = normalizeLanguage(queryParams.get('lang'))
+  if (requested) {
+    return requested
+  }
+  return (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'
+}
+
+let locale = initialLanguage()
+
+function t(key, values) {
+  const table = STRINGS[locale] || STRINGS.en
+  let text = table[key] !== undefined ? table[key] : (STRINGS.en[key] !== undefined ? STRINGS.en[key] : key)
+  if (values) {
+    for (const [name, value] of Object.entries(values)) {
+      text = text.split('{' + name + '}').join(String(value))
+    }
+  }
+  return text
+}
+
 const canvas = document.getElementById('view')
 const status = document.getElementById('status')
 const count = document.getElementById('count')
@@ -63,6 +206,8 @@ const clearButton = document.getElementById('clear')
 const resolutionSelect = document.getElementById('resolution-select')
 const distanceInput = document.getElementById('distance')
 const distanceValue = document.getElementById('distance-value')
+const saveButton = document.getElementById('save')
+const languageSelect = document.getElementById('language')
 
 const RESOLUTIONS = [4, 8, 16, 32, 64]
 
@@ -259,7 +404,7 @@ function createShader(type, source) {
 function initGl() {
   gl = canvas.getContext('webgl', { antialias: true, alpha: false, depth: true })
   if (!gl) {
-    status.textContent = 'WebGL is not available'
+    status.textContent = t('webglUnavailable')
     return false
   }
   program = gl.createProgram()
@@ -277,6 +422,11 @@ function initGl() {
   return true
 }
 
+function updateCountLabels() {
+  count.textContent = t('voxels', { count: state.cells.size, faces: faceCount / 6 })
+  resolutionLabel.textContent = t('resolutionValue', { value: state.resolution })
+}
+
 function upload() {
   const mesh = buildMesh()
   gl.bindBuffer(gl.ARRAY_BUFFER, faceBuffer)
@@ -287,8 +437,7 @@ function upload() {
   gl.bufferData(gl.ARRAY_BUFFER, mesh.lines, gl.DYNAMIC_DRAW)
   faceCount = mesh.positions.length / 3
   lineCount = mesh.lines.length / 3
-  count.textContent = state.cells.size + ' voxels, ' + faceCount / 6 + ' faces'
-  resolutionLabel.textContent = 'Resolution ' + state.resolution
+  updateCountLabels()
   resolutionSelect.value = String(state.resolution)
 }
 
@@ -793,7 +942,7 @@ let clearTimer = 0
 
 function disarmClear() {
   clearArmed = false
-  clearButton.textContent = 'Clear all'
+  clearButton.textContent = t('clearAll')
   clearButton.classList.remove('armed')
   if (clearTimer) {
     clearTimeout(clearTimer)
@@ -804,15 +953,15 @@ function disarmClear() {
 function clearAll() {
   if (state.cells.size === 0) {
     disarmClear()
-    status.textContent = 'Nothing to clear.'
+    status.textContent = t('nothingToClear')
     return
   }
   if (!clearArmed) {
     clearArmed = true
-    clearButton.textContent = 'Click again to clear'
+    clearButton.textContent = t('clickAgainToClear')
     clearButton.classList.add('armed')
     clearTimer = setTimeout(disarmClear, 4000)
-    status.textContent = 'Click "Clear all" again to remove ' + state.cells.size + ' voxels.'
+    status.textContent = t('clickAgainToClearCount', { count: state.cells.size })
     return
   }
   const removed = state.cells.size
@@ -821,7 +970,7 @@ function clearAll() {
   disarmClear()
   upload()
   draw()
-  status.textContent = 'Cleared ' + removed + ' voxels. Ctrl+Z to undo.'
+  status.textContent = t('cleared', { count: removed })
 }
 
 clearButton.addEventListener('click', clearAll)
@@ -884,7 +1033,7 @@ function changeResolution(value) {
   const scale = value / state.resolution
   if (scale > 1 && state.cells.size * scale * scale * scale > 1500000) {
     resolutionSelect.value = String(state.resolution)
-    status.textContent = 'Too many voxels to switch to resolution ' + value + '.'
+    status.textContent = t('tooManyVoxels', { value })
     return
   }
   disarmClear()
@@ -894,14 +1043,17 @@ function changeResolution(value) {
   resetCamera()
   upload()
   draw()
-  status.textContent = 'Resolution changed to ' + value + '.'
+  status.textContent = t('resolutionChanged', { value })
 }
 
 resolutionSelect.addEventListener('change', (event) => {
   changeResolution(Number(event.target.value))
 })
 
-document.getElementById('save').addEventListener('click', async () => {
+saveButton.addEventListener('click', async () => {
+  if (OFFLINE) {
+    return
+  }
   try {
     const response = await fetch('/api/model', {
       method: 'PUT',
@@ -911,9 +1063,9 @@ document.getElementById('save').addEventListener('click', async () => {
     if (!response.ok) {
       throw new Error(String(response.status))
     }
-    status.textContent = 'Saved to the game.'
+    status.textContent = t('savedToGame')
   } catch (error) {
-    status.textContent = 'Could not save: ' + error
+    status.textContent = t('couldNotSave', { error })
   }
 })
 
@@ -945,7 +1097,7 @@ document.getElementById('file').addEventListener('change', (event) => {
       draw()
       status.textContent = ''
     } catch (error) {
-      status.textContent = 'Could not read the file.'
+      status.textContent = t('couldNotReadFile')
     }
   }
   reader.readAsText(file)
@@ -986,9 +1138,9 @@ document.getElementById('save-config').addEventListener('click', async () => {
     if (!response.ok) {
       throw new Error(String(response.status))
     }
-    status.textContent = 'Settings saved.'
+    status.textContent = OFFLINE ? t('settingsSavedOffline') : t('settingsSaved')
   } catch (error) {
-    status.textContent = 'Could not save settings: ' + error
+    status.textContent = t('couldNotSaveSettings', { error })
   }
 })
 
@@ -996,7 +1148,7 @@ async function loadModel() {
   disarmClear()
   const response = await fetch('/api/model')
   if (!response.ok) {
-    status.textContent = 'Could not load the model.'
+    status.textContent = t('couldNotLoadModel')
     return
   }
   parseModel(await response.text())
@@ -1006,7 +1158,40 @@ async function loadModel() {
   resetCamera()
   upload()
   draw()
+  if (OFFLINE) {
+    status.textContent = t('offlineHint')
+  }
 }
+
+function applyLanguage() {
+  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en'
+  for (const element of document.querySelectorAll('[data-i18n]')) {
+    element.textContent = t(element.dataset.i18n)
+  }
+  if (languageSelect) {
+    languageSelect.value = locale
+  }
+  if (saveButton) {
+    saveButton.disabled = OFFLINE
+    if (OFFLINE) {
+      saveButton.title = t('offlineSaveHint')
+    } else {
+      saveButton.removeAttribute('title')
+    }
+  }
+  clearButton.textContent = clearArmed ? t('clickAgainToClear') : t('clearAll')
+  updateCountLabels()
+}
+
+languageSelect.addEventListener('change', () => {
+  locale = normalizeLanguage(languageSelect.value) || 'en'
+  try {
+    localStorage.setItem('headware.lang', locale)
+  } catch (error) {
+    // localStorage can be unavailable in restricted browser contexts
+  }
+  applyLanguage()
+})
 
 window.addEventListener('resize', () => draw())
 
@@ -1026,6 +1211,8 @@ window.addEventListener('keydown', (event) => {
     redo()
   }
 })
+
+applyLanguage()
 
 if (initGl()) {
   loadConfig()

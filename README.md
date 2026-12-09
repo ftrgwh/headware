@@ -44,6 +44,15 @@ The first command runs 26.2 and the second runs 26.4; each jar supports its whol
 version range. In IntelliJ IDEA, open the repository root; both range modules
 appear as Gradle modules and can be run from the Gradle panel.
 
+## Out-of-game editor
+
+On Windows, double-click [HeadwareEditor.bat](HeadwareEditor.bat). It requires
+Python 3, starts the same editor locally, and opens it in your browser. Save to
+game is disabled; use Export JSON and then Import JSON in game.
+
+The editor also has an English / 中文 language selector. See
+[tools/README.md](tools/README.md) for the other options.
+
 ## Editor
 
 In game, run `/hw` (or `/hw open`) to open the editor in your default browser.

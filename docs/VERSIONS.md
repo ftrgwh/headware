@@ -17,6 +17,8 @@ D:\code\Headware\Headware\
 │   ├── src\main\resources\          fabric.mod.json
 │   └── gradle.properties            编译目标 + 支持范围
 ├── v26.3-26.4\                    Minecraft 26.3 – 26.4（结构同上）
+├── tools\editor_preview.py        游戏外编辑器服务器
+├── HeadwareEditor.bat             一键打开游戏外编辑器
 ├── build.gradle / settings.gradle
 └── docs\VERSIONS.md
 ```
@@ -105,3 +107,7 @@ cd D:\code\Headware\Headware
 
 编译目标分别是 26.2 和 26.4，因此 `runClient` 默认运行这两个目标版本；jar 的支持范围覆盖整个范围。
 旧的 `mc/26.2` 分支保留为历史归档，不再作为开发入口。
+
+## 9. 游戏外编辑器
+
+双击根目录 `HeadwareEditor.bat`（需要 Python 3）。离线模式下不会写游戏文件，`Save to game` 置灰；编辑结果用 `Export JSON` 导出，再在游戏内用 `Import JSON` 导入。
