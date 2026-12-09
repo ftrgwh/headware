@@ -2,45 +2,50 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-F**abric client mod for Minecraft 26.3 and 26.2 that paints voxel cosmetics on the
-player's head — the top face and all four sides — designed in a 3D web editor.
+Fabric client mod for Minecraft 26.x (26.1–26.4) that paints voxel cosmetics on
+the player's head — the top face and all four sides — designed in a 3D web editor.
 
 The code is split into a shared `common/` module and one Gradle module per
-Minecraft version (`v26.3/`, `v26.2/`).
+Minecraft version (`v26.1-26.1.2/`, `v26.2/`, `v26.3/`, `v26.4/`).
 
 ## Versions
 
-The `main` branch contains both versions. Browse one directly:
+The `main` branch contains every stable 26.x version. Browse one directly:
 
-| Minecraft | Source |
+| Minecraft | Module |
 | --- | --- |
-| 26.3 | [v26.3/](v26.3/) |
+| 26.1 – 26.1.2 | [v26.1-26.1.2/](v26.1-26.1.2/) |
 | 26.2 | [v26.2/](v26.2/) |
+| 26.3 | [v26.3/](v26.3/) |
+| 26.4 | [v26.4/](v26.4/) |
 
-GitHub's branch selector only switches branches and tags; the links above open
-each version's directory.
+26.1, 26.1.1 and 26.1.2 share the `v26.1-26.1.2` module. GitHub's branch selector
+only switches branches and tags; the links above open each version's directory.
 
 ## Build Process
 
-Requires JDK 25 (Loom 1.18 will not load on an older JVM). Point Gradle at a
-JDK 25 installation — the IDE's Gradle JVM setting, `JAVA_HOME`, or
+Requires JDK 25. The wrapper uses Gradle 9.8.2 and Loom 1.19.7; point Gradle at
+a JDK 25 installation — the IDE's Gradle JVM setting, `JAVA_HOME`, or
 `org.gradle.java.home`.
 
 ```
 ./gradlew build
 ```
 
-The jars are put into `v26.3/build/libs/` and `v26.2/build/libs/`.
+The jars are put into `v26.1-26.1.2/build/libs/`, `v26.2/build/libs/`,
+`v26.3/build/libs/` and `v26.4/build/libs/`.
 
 ## Run
 
 ```
-./gradlew :v26.3:runClient
+./gradlew :v26.1-26.1.2:runClient
 ./gradlew :v26.2:runClient
+./gradlew :v26.3:runClient
+./gradlew :v26.4:runClient
 ```
 
-In IntelliJ IDEA, open the repository root; both versions appear as Gradle
-modules and can be run from the Gradle panel.
+The first command runs 26.1.2. In IntelliJ IDEA, open the repository root; all
+four versions appear as Gradle modules and can be run from the Gradle panel.
 
 ## Editor
 
@@ -51,7 +56,7 @@ port 8931 is already taken.
 You can also open http://127.0.0.1:8931/ by hand while the game is running.
 
 - Paint / Erase / Add / Pick color
-- Resolution 4 / 8 / 16 / 32 / 64 resamples the current voxels (undoable)**
+- Resolution 4 / 8 / 16 / 32 / 64 resamples the current voxels (undoable)
 - Clear all removes every voxel, after a second confirming click (Ctrl+Z restores)
 - Pixels can be painted on the head's top, front, back, left and right faces (the bottom face is not editable)
 - Mirror, slice, grid toggle

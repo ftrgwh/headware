@@ -10,7 +10,7 @@
     misc.xml                 project SDK (25)
     gradle.xml               Gradle JVM (25)
     compiler.xml             bytecode target (25)
-    runConfigurations/       "Minecraft 26.3" and "Minecraft 26.2"
+    runConfigurations/       one per Minecraft 26.x module
 
   Existing files are kept unless -Force is given. workspace.xml and the .iml
   module files are deliberately not copied: they carry per-machine state and
@@ -80,7 +80,7 @@ Write-Host "IntelliJ config in $target  (written: $copied, kept: $skipped)"
 Write-Host ""
 Write-Host "Then in IntelliJ:" -ForegroundColor Cyan
 Write-Host "  File > Open > $repo"
-Write-Host "  wait for the Gradle import, then Run 'Minecraft 26.3' or 'Minecraft 26.2'"
+Write-Host "  wait for the Gradle import, then run a 'Minecraft 26.x' configuration"
 Write-Host ""
 Write-Host "If the JDK '25' is not registered in this IDE build, fix it once in"
 Write-Host "  Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JVM"

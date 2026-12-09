@@ -11,5 +11,7 @@ pluginManagement {
 rootProject.name = 'headware'
 
 include 'common'
-include 'v26.3'
+include 'v26.1-26.1.2'
 include 'v26.2'
+include 'v26.3'
+include 'v26.4'

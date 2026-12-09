@@ -2,39 +2,43 @@
 
 **简体中文** | [English](README.md)
 
-一款支持 Minecraft 26.3 与 26.2 的 Fabric 客户端模组，在玩家头顶（顶面以及全部四个侧面）绘制体素装饰，并使用 3D 网页编辑器设计。
+一款支持 Minecraft 26.x（26.1–26.4）的 Fabric 客户端模组，在玩家头顶（顶面以及全部四个侧面）绘制体素装饰，并使用 3D 网页编辑器设计。
 
-代码分为共享的 `common/` 模块，以及每个 Minecraft 版本一个 Gradle 模块（`v26.3/`、`v26.2/`）。
+代码分为共享的 `common/` 模块，以及每个 Minecraft 版本一个 Gradle 模块（`v26.1-26.1.2/`、`v26.2/`、`v26.3/`、`v26.4/`）。
 
 ## 版本
 
-`main` 分支同时包含两个版本，可直接进入对应目录：
+`main` 分支包含所有 26.x 稳定版，可直接进入对应目录：
 
-| Minecraft | 源码 |
+| Minecraft | 模块 |
 | --- | --- |
-| 26.3 | [v26.3/](v26.3/) |
+| 26.1 – 26.1.2 | [v26.1-26.1.2/](v26.1-26.1.2/) |
 | 26.2 | [v26.2/](v26.2/) |
+| 26.3 | [v26.3/](v26.3/) |
+| 26.4 | [v26.4/](v26.4/) |
 
-GitHub 右上角的下拉只能切换分支/标签；上面的链接可直接打开各版本目录。
+26.1、26.1.1、26.1.2 共用 `v26.1-26.1.2` 模块。GitHub 右上角的下拉只能切换分支/标签；上面的链接可直接打开各版本目录。
 
 ## 构建
 
-需要 JDK 25（Loom 1.18 无法在更低的 JVM 上加载）。请将 Gradle 指向 JDK 25 的安装位置 —— IDE 的 Gradle JVM 设置、`JAVA_HOME`，或 `org.gradle.java.home`。
+需要 JDK 25。wrapper 使用 Gradle 9.8.2 与 Loom 1.19.7；请将 Gradle 指向 JDK 25 的安装位置 —— IDE 的 Gradle JVM 设置、`JAVA_HOME`，或 `org.gradle.java.home`。
 
 ```
 ./gradlew build
 ```
 
-生成的 jar 位于 `v26.3/build/libs/` 和 `v26.2/build/libs/`。
+生成的 jar 位于 `v26.1-26.1.2/build/libs/`、`v26.2/build/libs/`、`v26.3/build/libs/` 和 `v26.4/build/libs/`。
 
 ## 运行
 
 ```
-./gradlew :v26.3:runClient
+./gradlew :v26.1-26.1.2:runClient
 ./gradlew :v26.2:runClient
+./gradlew :v26.3:runClient
+./gradlew :v26.4:runClient
 ```
 
-在 IntelliJ IDEA 中打开仓库根目录，两个版本会作为独立的 Gradle 模块导入，可直接从 Gradle 面板运行。
+第一条命令运行 26.1.2。在 IntelliJ IDEA 中打开仓库根目录，四个版本会作为独立的 Gradle 模块导入，可直接从 Gradle 面板运行。
 
 ## 编辑器
 
