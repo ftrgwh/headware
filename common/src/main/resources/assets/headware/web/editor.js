@@ -121,7 +121,7 @@ const STRINGS = {
     importJson: '导入 JSON',
     enabled: '启用',
     selfOnly: '仅自己',
-    distance: '距离',
+    distance: '可视距离',
     saveSettings: '保存设置',
     dragToPaint: '拖动绘制',
     paintFaces: '可在头顶及前、后、左、右四个侧面绘制，底面不可编辑',
@@ -206,6 +206,8 @@ const clearButton = document.getElementById('clear')
 const resolutionSelect = document.getElementById('resolution-select')
 const distanceInput = document.getElementById('distance')
 const distanceValue = document.getElementById('distance-value')
+const sliceInput = document.getElementById('slice')
+const sliceValueInput = document.getElementById('slice-value')
 const saveButton = document.getElementById('save')
 const languageSelect = document.getElementById('language')
 
@@ -924,8 +926,33 @@ document.getElementById('slice-enabled').addEventListener('change', (event) => {
   draw()
 })
 
-document.getElementById('slice').addEventListener('input', (event) => {
-  state.slice = Number(event.target.value)
+sliceInput.addEventListener('input', () => {
+  state.slice = Number(sliceInput.value)
+  sliceValueInput.value = String(state.slice)
+  upload()
+  draw()
+})
+
+sliceValueInput.addEventListener('input', () => {
+  if (sliceValueInput.value === '') {
+    return
+  }
+  const value = Number(sliceValueInput.value)
+  if (!Number.isFinite(value)) {
+    return
+  }
+  state.slice = Math.max(-16, Math.min(0, Math.round(value)))
+  sliceInput.value = String(state.slice)
+  upload()
+  draw()
+})
+
+sliceValueInput.addEventListener('change', () => {
+  const value = sliceValueInput.value === '' ? NaN : Number(sliceValueInput.value)
+  const clamped = Number.isFinite(value) ? Math.max(-16, Math.min(0, Math.round(value))) : state.slice
+  state.slice = clamped
+  sliceValueInput.value = String(clamped)
+  sliceInput.value = String(clamped)
   upload()
   draw()
 })

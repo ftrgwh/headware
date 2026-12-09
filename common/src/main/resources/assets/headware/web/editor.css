@@ -53,6 +53,16 @@ header select {
   font: inherit;
 }
 
+header input[type='number'] {
+  width: 56px;
+  padding: 4px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+
 #status {
   color: #f0a5a7;
   font-size: 13px;
