@@ -208,36 +208,30 @@ const distanceInput = document.getElementById('distance')
 const distanceValue = document.getElementById('distance-value')
 const sliceInput = document.getElementById('slice')
 const sliceValueInput = document.getElementById('slice-value')
-let sliceBottomY = -1
 let sliceTopY = -1
 
 function recomputeSliceBounds() {
+  const headTop = -state.resolution / 2
   if (state.cells.size === 0) {
-    sliceBottomY = -1
-    sliceTopY = -1
+    sliceTopY = headTop
     return
   }
   let minY = Infinity
-  let maxY = -Infinity
   for (const location of state.cells.keys()) {
     const y = Number(location.split(',')[1])
     if (y < minY) {
       minY = y
     }
-    if (y > maxY) {
-      maxY = y
-    }
   }
-  sliceTopY = minY
-  sliceBottomY = maxY
+  sliceTopY = Math.min(minY, headTop)
 }
 
 function sliceLayerCount() {
-  return Math.max(1, sliceBottomY - sliceTopY + 1)
+  return Math.max(1, -sliceTopY)
 }
 
 function sliceYFor(layer) {
-  return sliceBottomY - (layer - 1)
+  return -layer
 }
 
 function clampSlice(value) {
