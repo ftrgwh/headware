@@ -39,7 +39,7 @@ const state = {
   mirror: false,
   grid: true,
   sliceEnabled: false,
-  slice: -9,
+  slice: 1,
   undo: [],
   redo: [],
   yaw: 0.7,
@@ -208,6 +208,29 @@ const distanceInput = document.getElementById('distance')
 const distanceValue = document.getElementById('distance-value')
 const sliceInput = document.getElementById('slice')
 const sliceValueInput = document.getElementById('slice-value')
+
+function sliceLayerCount() {
+  return state.resolution / 2
+}
+
+function clampSlice(value) {
+  const max = sliceLayerCount()
+  if (!Number.isFinite(value)) {
+    return 1
+  }
+  return Math.max(1, Math.min(max, Math.round(value)))
+}
+
+function updateSliceRange() {
+  const max = sliceLayerCount()
+  sliceInput.min = '1'
+  sliceInput.max = String(max)
+  sliceValueInput.min = '1'
+  sliceValueInput.max = String(max)
+  state.slice = clampSlice(state.slice)
+  sliceInput.value = String(state.slice)
+  sliceValueInput.value = String(state.slice)
+}
 const saveButton = document.getElementById('save')
 const languageSelect = document.getElementById('language')
 
@@ -244,6 +267,7 @@ function parseModel(text) {
   for (const voxel of root.voxels) {
     state.cells.set(key(voxel[0], voxel[1], voxel[2]), voxel[3])
   }
+  updateSliceRange()
 }
 
 function modelJson() {
@@ -339,7 +363,7 @@ function buildMesh() {
   for (const [location, index] of state.cells) {
     const parts = location.split(',').map(Number)
     const [x, y, z] = parts
-    if (state.sliceEnabled && y !== state.slice) {
+    if (state.sliceEnabled && y !== -state.slice) {
       continue
     }
     const color = colorOf(index)
@@ -927,7 +951,8 @@ document.getElementById('slice-enabled').addEventListener('change', (event) => {
 })
 
 sliceInput.addEventListener('input', () => {
-  state.slice = Number(sliceInput.value)
+  state.slice = clampSlice(Number(sliceInput.value))
+  sliceInput.value = String(state.slice)
   sliceValueInput.value = String(state.slice)
   upload()
   draw()
@@ -941,7 +966,8 @@ sliceValueInput.addEventListener('input', () => {
   if (!Number.isFinite(value)) {
     return
   }
-  state.slice = Math.max(-16, Math.min(0, Math.round(value)))
+  state.slice = clampSlice(value)
+  sliceValueInput.value = String(state.slice)
   sliceInput.value = String(state.slice)
   upload()
   draw()
@@ -949,10 +975,9 @@ sliceValueInput.addEventListener('input', () => {
 
 sliceValueInput.addEventListener('change', () => {
   const value = sliceValueInput.value === '' ? NaN : Number(sliceValueInput.value)
-  const clamped = Number.isFinite(value) ? Math.max(-16, Math.min(0, Math.round(value))) : state.slice
-  state.slice = clamped
-  sliceValueInput.value = String(clamped)
-  sliceInput.value = String(clamped)
+  state.slice = Number.isFinite(value) ? clampSlice(value) : state.slice
+  sliceValueInput.value = String(state.slice)
+  sliceInput.value = String(state.slice)
   upload()
   draw()
 })
@@ -1067,6 +1092,7 @@ function changeResolution(value) {
   pushUndo()
   state.cells = resampleCells(value)
   state.resolution = value
+  updateSliceRange()
   resetCamera()
   upload()
   draw()
