@@ -17,8 +17,6 @@ D:\code\Headware\Headware\
 │   ├── src\main\resources\          fabric.mod.json
 │   └── gradle.properties            编译目标 + 支持范围
 ├── v26.3-26.4\                    Minecraft 26.3 – 26.4（结构同上）
-├── scripts\cat_ears.py            模型生成器
-├── scripts\idea-init.ps1          IntelliJ 可移植配置
 ├── build.gradle / settings.gradle
 └── docs\VERSIONS.md
 ```
@@ -62,8 +60,7 @@ cd D:\code\Headware\Headware
 1. `File > Open` 选择 `D:\code\Headware\Headware`。
 2. 等 Gradle import 完成；Gradle 面板会出现 `v26.1-26.2`、`v26.3-26.4`。
 3. 运行：`v26.1-26.2 > Tasks > fabric > runClient` 或 `v26.3-26.4 > ...`。
-4. 首次打开新目录可运行 `.\scripts\idea-init.ps1`，写入 JDK 25 / Gradle JVM 25 和两个运行配置。
-5. 确认 Settings → Build Tools → Gradle → **Gradle JVM = 25**，Project Structure → **SDK = 25**，File Encodings → **UTF-8**。
+4. 确认 Settings → Build Tools → Gradle → **Gradle JVM = 25**，Project Structure → **SDK = 25**，File Encodings → **UTF-8**。
 
 工具链：**Gradle 9.8.2 + Loom 1.19.7 + JDK 25**。Loom 1.19.7 需要 Gradle 9.8.0 以上，wrapper 已升级。
 
