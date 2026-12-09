@@ -5,6 +5,7 @@
   "name": "Headware",
   "description": "Voxel head cosmetics with an in-game 3D editor.",
   "license": "GPL-3.0-or-later",
+  "icon": "assets/headware/icon.png",
   "authors": ["ftr"],
   "environment": "client",
   "entrypoints": {
