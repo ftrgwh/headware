@@ -208,9 +208,36 @@ const distanceInput = document.getElementById('distance')
 const distanceValue = document.getElementById('distance-value')
 const sliceInput = document.getElementById('slice')
 const sliceValueInput = document.getElementById('slice-value')
+let sliceBottomY = -1
+let sliceTopY = -1
+
+function recomputeSliceBounds() {
+  if (state.cells.size === 0) {
+    sliceBottomY = -1
+    sliceTopY = -1
+    return
+  }
+  let minY = Infinity
+  let maxY = -Infinity
+  for (const location of state.cells.keys()) {
+    const y = Number(location.split(',')[1])
+    if (y < minY) {
+      minY = y
+    }
+    if (y > maxY) {
+      maxY = y
+    }
+  }
+  sliceTopY = minY
+  sliceBottomY = maxY
+}
 
 function sliceLayerCount() {
-  return state.resolution / 2
+  return Math.max(1, sliceBottomY - sliceTopY + 1)
+}
+
+function sliceYFor(layer) {
+  return sliceBottomY - (layer - 1)
 }
 
 function clampSlice(value) {
@@ -222,6 +249,7 @@ function clampSlice(value) {
 }
 
 function updateSliceRange() {
+  recomputeSliceBounds()
   const max = sliceLayerCount()
   sliceInput.min = '1'
   sliceInput.max = String(max)
@@ -267,7 +295,6 @@ function parseModel(text) {
   for (const voxel of root.voxels) {
     state.cells.set(key(voxel[0], voxel[1], voxel[2]), voxel[3])
   }
-  updateSliceRange()
 }
 
 function modelJson() {
@@ -360,10 +387,11 @@ function buildMesh() {
   const positions = []
   const colors = []
   const lines = []
+  const sliceY = state.sliceEnabled ? sliceYFor(state.slice) : null
   for (const [location, index] of state.cells) {
     const parts = location.split(',').map(Number)
     const [x, y, z] = parts
-    if (state.sliceEnabled && y !== -state.slice) {
+    if (sliceY !== null && y !== sliceY) {
       continue
     }
     const color = colorOf(index)
@@ -454,6 +482,7 @@ function updateCountLabels() {
 }
 
 function upload() {
+  updateSliceRange()
   const mesh = buildMesh()
   gl.bindBuffer(gl.ARRAY_BUFFER, faceBuffer)
   gl.bufferData(gl.ARRAY_BUFFER, mesh.positions, gl.DYNAMIC_DRAW)
@@ -1092,7 +1121,6 @@ function changeResolution(value) {
   pushUndo()
   state.cells = resampleCells(value)
   state.resolution = value
-  updateSliceRange()
   resetCamera()
   upload()
   draw()
