@@ -11,6 +11,7 @@ out/
 
 # Minecraft dev run directory
 run/
+run-26.3/
 
 # OS noise
 .DS_Store

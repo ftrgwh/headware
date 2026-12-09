@@ -5,22 +5,21 @@
 Fabric client mod for Minecraft 26.x (26.1–26.4) that paints voxel cosmetics on
 the player's head — the top face and all four sides — designed in a 3D web editor.
 
-The code is split into a shared `common/` module and one Gradle module per
-Minecraft version (`v26.1-26.1.2/`, `v26.2/`, `v26.3/`, `v26.4/`).
+The code is split into a shared `common/` module and two version-range modules:
+`v26.1-26.2/` (26.1, 26.1.1, 26.1.2, 26.2) and `v26.3-26.4/` (26.3, 26.4).
 
 ## Versions
 
-The `main` branch contains every stable 26.x version. Browse one directly:
+The `main` branch contains every stable 26.x version. Browse a range directly:
 
 | Minecraft | Module |
 | --- | --- |
-| 26.1 – 26.1.2 | [v26.1-26.1.2/](v26.1-26.1.2/) |
-| 26.2 | [v26.2/](v26.2/) |
-| 26.3 | [v26.3/](v26.3/) |
-| 26.4 | [v26.4/](v26.4/) |
+| 26.1 – 26.2 | [v26.1-26.2/](v26.1-26.2/) |
+| 26.3 – 26.4 | [v26.3-26.4/](v26.3-26.4/) |
 
-26.1, 26.1.1 and 26.1.2 share the `v26.1-26.1.2` module. GitHub's branch selector
-only switches branches and tags; the links above open each version's directory.
+26.1, 26.1.1, 26.1.2 and 26.2 share the `v26.1-26.2` jar; 26.3 and 26.4 share
+the `v26.3-26.4` jar. GitHub's branch selector only switches branches and tags;
+the links above open each range's directory.
 
 ## Build Process
 
@@ -32,20 +31,18 @@ a JDK 25 installation — the IDE's Gradle JVM setting, `JAVA_HOME`, or
 ./gradlew build
 ```
 
-The jars are put into `v26.1-26.1.2/build/libs/`, `v26.2/build/libs/`,
-`v26.3/build/libs/` and `v26.4/build/libs/`.
+The jars are put into `v26.1-26.2/build/libs/` and `v26.3-26.4/build/libs/`.
 
 ## Run
 
 ```
-./gradlew :v26.1-26.1.2:runClient
-./gradlew :v26.2:runClient
-./gradlew :v26.3:runClient
-./gradlew :v26.4:runClient
+./gradlew :v26.1-26.2:runClient
+./gradlew :v26.3-26.4:runClient
 ```
 
-The first command runs 26.1.2. In IntelliJ IDEA, open the repository root; all
-four versions appear as Gradle modules and can be run from the Gradle panel.
+The first command runs 26.2 and the second runs 26.4; each jar supports its whole
+version range. In IntelliJ IDEA, open the repository root; both range modules
+appear as Gradle modules and can be run from the Gradle panel.
 
 ## Editor
 
