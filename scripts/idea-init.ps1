@@ -3,21 +3,21 @@
   Drop a ready-to-use IntelliJ configuration into the current Headware checkout.
 
 .DESCRIPTION
-  .idea/ is git-ignored, so every version worktree starts with IntelliJ defaults
-  (wrong Gradle JVM, no run configuration). This copies the portable parts of a
-  known-good configuration from scripts/idea-template:
+  .idea/ is git-ignored, so a fresh checkout starts with IntelliJ defaults
+  (wrong Gradle JVM, no run configurations). This copies the portable parts of
+  a known-good configuration from scripts/idea-template:
 
-    misc.xml            project SDK (25)
-    gradle.xml          Gradle JVM (25)
-    compiler.xml        bytecode target (25)
-    runConfigurations/  "Minecraft Client" -> :runClient, "Minecraft Server"
+    misc.xml                 project SDK (25)
+    gradle.xml               Gradle JVM (25)
+    compiler.xml             bytecode target (25)
+    runConfigurations/       "Minecraft 26.3" and "Minecraft 26.2"
 
   Existing files are kept unless -Force is given. workspace.xml and the .iml
   module files are deliberately not copied: they carry per-machine state and
   IntelliJ regenerates them.
 
 .EXAMPLE
-  cd D:\code\Customizable-ears\versions\26.2
+  cd D:\code\Headware
   .\scripts\idea-init.ps1
 
 .EXAMPLE
@@ -56,7 +56,10 @@ $copied = 0
 $skipped = 0
 
 Get-ChildItem -Path $template -Recurse -File | ForEach-Object {
-    $relative = $_.FullName.Substring($template.Length).TrimStart('\', '/')
+    $relative = $_.FullName.Substring($template.Length)
+    while ($relative.StartsWith('\') -or $relative.StartsWith('/')) {
+        $relative = $relative.Substring(1)
+    }
     $destination = Join-Path $target $relative
     $destinationDirectory = Split-Path $destination -Parent
     if (-not (Test-Path $destinationDirectory)) {
@@ -77,7 +80,7 @@ Write-Host "IntelliJ config in $target  (written: $copied, kept: $skipped)"
 Write-Host ""
 Write-Host "Then in IntelliJ:" -ForegroundColor Cyan
 Write-Host "  File > Open > $repo"
-Write-Host "  wait for the Gradle import, then Run 'Minecraft Client'"
+Write-Host "  wait for the Gradle import, then Run 'Minecraft 26.3' or 'Minecraft 26.2'"
 Write-Host ""
 Write-Host "If the JDK '25' is not registered in this IDE build, fix it once in"
 Write-Host "  Settings > Build, Execution, Deployment > Build Tools > Gradle > Gradle JVM"

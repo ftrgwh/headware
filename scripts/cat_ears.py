@@ -5,7 +5,7 @@ from pathlib import Path
 import zlib
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_DIRECTORY = ROOT / "src/main/resources/assets/headware/ears"
+MODEL_DIRECTORY = ROOT / "common/src/main/resources/assets/headware/ears"
 PREVIEW_DIRECTORY = ROOT / "previews"
 
 RESOLUTION = 16

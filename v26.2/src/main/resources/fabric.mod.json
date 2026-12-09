@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Headware",
   "description": "Voxel head cosmetics with an in-game 3D editor.",
+  "license": "GPL-3.0-or-later",
   "authors": ["ftr"],
   "environment": "client",
   "entrypoints": {

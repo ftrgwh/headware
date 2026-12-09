@@ -1,6 +1,5 @@
 package com.headware.client;
 
-import com.mojang.blaze3d.Blaze3D;
 import java.net.URI;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -8,9 +7,10 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
 
 /**
- * Registers {@code /ear} and {@code /ear open}, which open the local ear editor
+ * Registers {@code /hw} and {@code /hw open}, which open the local ear editor
  * in the system browser.
  */
 final class EditorCommand {
@@ -26,7 +26,7 @@ final class EditorCommand {
     static void register(EditorServer server) {
         EditorCommand command = new EditorCommand(server);
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) ->
-                dispatcher.register(ClientCommands.literal("ear")
+                dispatcher.register(ClientCommands.literal("hw")
                         .then(ClientCommands.literal("open")
                                 .executes(source -> command.open(source.getSource())))
                         .executes(source -> command.open(source.getSource()))));
@@ -42,7 +42,7 @@ final class EditorCommand {
         // Feedback first: opening the browser is asynchronous and fails silently
         // inside the game, so the clickable link doubles as the fallback.
         source.sendFeedback(Component.translatable(OPENED, link(uri)));
-        Blaze3D.openUri(uri);
+        Util.getPlatform().openUri(uri);
         return 1;
     }
 

@@ -9,3 +9,7 @@ pluginManagement {
 }
 
 rootProject.name = 'headware'
+
+include 'common'
+include 'v26.3'
+include 'v26.2'

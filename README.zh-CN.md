@@ -1,0 +1,45 @@
+# Headware
+
+**简体中文** | [English](README.md)
+
+一款支持 Minecraft 26.3 与 26.2 的 Fabric 客户端模组，在玩家头顶（顶面以及全部四个侧面）绘制体素装饰，并使用 3D 网页编辑器设计。
+
+代码分为共享的 `common/` 模块，以及每个 Minecraft 版本一个 Gradle 模块（`v26.3/`、`v26.2/`）。
+
+## 构建
+
+需要 JDK 25（Loom 1.18 无法在更低的 JVM 上加载）。请将 Gradle 指向 JDK 25 的安装位置 —— IDE 的 Gradle JVM 设置、`JAVA_HOME`，或 `org.gradle.java.home`。
+
+```
+./gradlew build
+```
+
+生成的 jar 位于 `v26.3/build/libs/` 和 `v26.2/build/libs/`。
+
+## 运行
+
+```
+./gradlew :v + <版本号>:runClient
+```
+
+在 IntelliJ IDEA 中打开仓库根目录，两个版本会作为独立的 Gradle 模块导入，可直接从 Gradle 面板运行。
+
+## 编辑器
+
+在游戏中运行 `/hw`（或 `/hw open`），即可在默认浏览器中打开编辑器。聊天反馈中包含可点击的链接和真实 URL；当 8931 端口已被占用时，该 URL 会有所不同。
+
+游戏运行时，也可以手动打开 http://127.0.0.1:8931/。
+
+- 绘制 / 擦除 / 添加 / 取色
+- 分辨率 4 / 8 / 16 / 32 / 64 会重采样当前体素（可撤销）
+- 清空全部（Clear all）会在第二次确认点击后移除所有体素（Ctrl+Z 可恢复）
+- 可在头顶及前、后、左、右四个侧面绘制像素（底面不可编辑）
+- 镜像、切片、网格开关
+- 保存到游戏（Save to game）会写入 `config/headware/ears.json` 并立即生效
+- 设置保存在 `config/headware/config.json`
+
+## 许可证
+
+GPL-3.0-or-later —— 详见 [LICENSE](LICENSE)。
+
+Copyright (C) 2026 ftr.
