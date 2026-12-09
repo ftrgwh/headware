@@ -21,15 +21,6 @@ The `main` branch contains every stable 26.x version. Browse a range directly:
 the `v26.3-26.4` jar. GitHub's branch selector only switches branches and tags;
 the links above open each range's directory.
 
-## Downloads
-
-| Minecraft | Jar |
-| --- | --- |
-| 26.1 – 26.2 | [headware-26.1-26.2-1.0.0.jar](dist/headware-26.1-26.2-1.0.0.jar) |
-| 26.3 – 26.4 | [headware-26.3-26.4-1.0.0.jar](dist/headware-26.3-26.4-1.0.0.jar) |
-
-Checksums are in [dist/SHA256SUMS](dist/SHA256SUMS).
-
 ## Build Process
 
 Requires JDK 25. The wrapper uses Gradle 9.8.2 and Loom 1.19.7; point Gradle at

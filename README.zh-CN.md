@@ -17,15 +17,6 @@
 
 26.1、26.1.1、26.1.2、26.2 共用 `v26.1-26.2` 的 jar；26.3、26.4 共用 `v26.3-26.4` 的 jar。GitHub 右上角的下拉只能切换分支/标签；上面的链接可直接打开各范围目录。
 
-## 下载
-
-| Minecraft | Jar |
-| --- | --- |
-| 26.1 – 26.2 | [headware-26.1-26.2-1.0.0.jar](dist/headware-26.1-26.2-1.0.0.jar) |
-| 26.3 – 26.4 | [headware-26.3-26.4-1.0.0.jar](dist/headware-26.3-26.4-1.0.0.jar) |
-
-校验和见 [dist/SHA256SUMS](dist/SHA256SUMS)。
-
 ## 构建
 
 需要 JDK 25。wrapper 使用 Gradle 9.8.2 与 Loom 1.19.7；请将 Gradle 指向 JDK 25 的安装位置 —— IDE 的 Gradle JVM 设置、`JAVA_HOME`，或 `org.gradle.java.home`。
