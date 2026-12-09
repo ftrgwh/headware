@@ -101,7 +101,7 @@ const STRINGS = {
     offlineHint: 'External editor: changes are not written to the game. Use Export JSON.'
   },
   zh: {
-    language: '语言',
+    language: 'Language',
     grid: '网格',
     mirror: '镜像',
     resolution: '分辨率',
@@ -1181,6 +1181,9 @@ function applyLanguage() {
   }
   clearButton.textContent = clearArmed ? t('clickAgainToClear') : t('clearAll')
   updateCountLabels()
+  if (OFFLINE && (status.textContent === STRINGS.en.offlineHint || status.textContent === STRINGS.zh.offlineHint)) {
+    status.textContent = t('offlineHint')
+  }
 }
 
 languageSelect.addEventListener('change', () => {
