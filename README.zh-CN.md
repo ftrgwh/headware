@@ -19,7 +19,8 @@
 ## 运行
 
 ```
-./gradlew :v + <版本号>:runClient
+./gradlew :v26.3:runClient
+./gradlew :v26.2:runClient
 ```
 
 在 IntelliJ IDEA 中打开仓库根目录，两个版本会作为独立的 Gradle 模块导入，可直接从 Gradle 面板运行。
