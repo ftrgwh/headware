@@ -12,6 +12,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.function.Consumer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,11 +23,17 @@ public final class EditorServer {
     private static final int PORT = 8931;
     private final Path directory;
     private final EarConfig config;
+    private Consumer<String> saveListener = json -> {
+    };
     private HttpServer server;
 
     public EditorServer(Path directory, EarConfig config) {
         this.directory = directory;
         this.config = config;
+    }
+
+    public void setSaveListener(Consumer<String> listener) {
+        this.saveListener = listener;
     }
 
     public void start() {
@@ -79,7 +86,8 @@ public final class EditorServer {
                 EarModel model = EarModel.parse(body);
                 Files.createDirectories(directory);
                 Files.writeString(directory.resolve("ears.json"), body, StandardCharsets.UTF_8);
-                EarState.setModel(model);
+                EarState.setModel(model, body);
+                saveListener.accept(body);
                 send(exchange, 200, "application/json", "{\"saved\":true}");
                 return;
             }

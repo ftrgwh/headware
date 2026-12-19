@@ -7,7 +7,6 @@ import com.google.gson.JsonParser;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Parsed voxel model: resolution, palette and occupied cells. */
 public final class EarModel {
     private final int resolution;
     private final int[] palette;

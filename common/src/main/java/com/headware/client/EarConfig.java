@@ -14,6 +14,7 @@ public final class EarConfig {
     private final Path path;
     private boolean enabled = true;
     private boolean selfOnly = false;
+    private boolean share = true;
     private double distance = 64.0;
 
     private EarConfig(Path path) {
@@ -30,6 +31,9 @@ public final class EarConfig {
                 }
                 if (root.has("selfOnly")) {
                     config.selfOnly = root.get("selfOnly").getAsBoolean();
+                }
+                if (root.has("share")) {
+                    config.share = root.get("share").getAsBoolean();
                 }
                 if (root.has("distance")) {
                     config.distance = root.get("distance").getAsDouble();
@@ -49,6 +53,9 @@ public final class EarConfig {
         if (root.has("selfOnly")) {
             selfOnly = root.get("selfOnly").getAsBoolean();
         }
+        if (root.has("share")) {
+            share = root.get("share").getAsBoolean();
+        }
         if (root.has("distance")) {
             distance = Math.max(4.0, Math.min(256.0, root.get("distance").getAsDouble()));
         }
@@ -59,6 +66,7 @@ public final class EarConfig {
         JsonObject root = new JsonObject();
         root.addProperty("enabled", enabled);
         root.addProperty("selfOnly", selfOnly);
+        root.addProperty("share", share);
         root.addProperty("distance", distance);
         return root;
     }
@@ -78,6 +86,10 @@ public final class EarConfig {
 
     public boolean selfOnly() {
         return selfOnly;
+    }
+
+    public boolean share() {
+        return share;
     }
 
     public double distance() {

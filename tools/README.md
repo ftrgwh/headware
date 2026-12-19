@@ -15,7 +15,7 @@ python tools\editor_preview.py --offline
 
 默认行为：
 
-- 按 26.4 → 26.3 → 26.2 的顺序查找已有的
+- 按 26.4.1 → 26.3 → 26.2 的顺序查找已有的
   `config/headware/ears.json`
 - 打开 `http://127.0.0.1:8931/?offline=1&lang=zh`
 - `Save to game` 按钮置灰，服务端也拒绝写模型

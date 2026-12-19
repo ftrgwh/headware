@@ -75,6 +75,7 @@ const STRINGS = {
     importJson: 'Import JSON',
     enabled: 'Enabled',
     selfOnly: 'Self only',
+    share: 'Show others my model',
     distance: 'Distance',
     saveSettings: 'Save settings',
     dragToPaint: 'Drag to paint',
@@ -121,6 +122,7 @@ const STRINGS = {
     importJson: '导入 JSON',
     enabled: '启用',
     selfOnly: '仅自己',
+    share: '向其他玩家展示',
     distance: '可视距离',
     saveSettings: '保存设置',
     dragToPaint: '拖动绘制',
@@ -355,19 +357,19 @@ function pushHeadGrid(lines, unit) {
     first[0] * unit, first[1] * unit, first[2] * unit,
     second[0] * unit, second[1] * unit, second[2] * unit,
   )
-  // Top face grid.
+
   for (let index = -half; index <= half; index += 1) {
     push([index, top, -half], [index, top, half])
     push([-half, top, index], [half, top, index])
   }
-  // Vertical lines on the four sides, skipping the bottom face.
+
   for (let index = -half; index <= half; index += 1) {
     push([index, top, -half], [index, bottom, -half])
     push([index, top, half], [index, bottom, half])
     push([-half, top, index], [-half, bottom, index])
     push([half, top, index], [half, bottom, index])
   }
-  // Horizontal rings around the head.
+
   for (let height = top; height <= bottom; height += 1) {
     push([-half, height, -half], [half, height, -half])
     push([-half, height, half], [half, height, half])
@@ -674,8 +676,7 @@ function pick(event) {
   let maxZ = stepZ === 0 ? Infinity : ((stepZ > 0 ? z + 1 : z) - (origin[2] + direction[2] * distance)) / direction[2]
   let normal = [0, 0, 0]
   if (enterAxis >= 0 && enter > 0) {
-    // The first cell can already be filled: the bounding box face we crossed is
-    // the face of that voxel, so "add" knows which way to grow.
+
     normal[enterAxis] = direction[enterAxis] > 0 ? -1 : 1
   }
   for (let step = 0; step < 4096; step++) {
@@ -741,7 +742,7 @@ function headSurfacePick(origin, direction) {
   const normal = [0, 0, 0]
   normal[axis] = direction[axis] > 0 ? -1 : 1
   if (axis === 1 && normal[1] > 0) {
-    // The bottom of the head stays untouched.
+
     return null
   }
   const distance = enter + 1e-3
@@ -1188,6 +1189,7 @@ async function loadConfig() {
     const config = await response.json()
     document.getElementById('enabled').checked = config.enabled
     document.getElementById('self-only').checked = config.selfOnly
+    document.getElementById('share').checked = config.share !== false
     distanceInput.value = config.distance
     distanceValue.textContent = config.distance
   } catch (error) {
@@ -1207,6 +1209,7 @@ document.getElementById('save-config').addEventListener('click', async () => {
       body: JSON.stringify({
         enabled: document.getElementById('enabled').checked,
         selfOnly: document.getElementById('self-only').checked,
+        share: document.getElementById('share').checked,
         distance: Number(document.getElementById('distance').value),
       }),
     })
@@ -1266,7 +1269,7 @@ languageSelect.addEventListener('change', () => {
   try {
     localStorage.setItem('headware.lang', locale)
   } catch (error) {
-    // localStorage can be unavailable in restricted browser contexts
+
   }
   applyLanguage()
 })

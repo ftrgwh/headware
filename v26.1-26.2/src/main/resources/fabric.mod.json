@@ -7,8 +7,9 @@
   "license": "GPL-3.0-or-later",
   "icon": "assets/headware/icon.png",
   "authors": ["ftr"],
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
+    "main": ["com.headware.HeadwareServer"],
     "client": ["com.headware.client.HeadwareClient"]
   },
   "depends": {
