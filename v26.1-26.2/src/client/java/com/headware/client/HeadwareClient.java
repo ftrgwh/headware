@@ -20,7 +20,8 @@ public final class HeadwareClient implements ClientModInitializer {
     public void onInitializeClient() {
         Path directory = FabricLoader.getInstance().getConfigDir().resolve("headware");
         config = EarConfig.load(directory.resolve("config.json"));
-        EarState.setModel(loadModel(directory));
+        loadModel(directory);
+        ClientModelSync.register();
         LivingEntityRenderLayerRegistrationCallback.EVENT.register(
                 (type, renderer, helper, context) -> {
                     if (renderer instanceof AvatarRenderer<?> avatar) {
@@ -28,16 +29,22 @@ public final class HeadwareClient implements ClientModInitializer {
                     }
                 });
         EditorServer server = new EditorServer(directory, config);
+        server.setSaveListener(json -> ClientModelSync.publishLater());
         server.start();
         EditorCommand.register(server);
         LOGGER.info("Editor available at {}", server.url());
     }
 
-    private static EarModel loadModel(Path directory) {
+    static EarConfig config() {
+        return config;
+    }
+
+    private static void loadModel(Path directory) {
         Path saved = directory.resolve("ears.json");
         if (Files.isRegularFile(saved)) {
             try {
-                return EarModel.parse(Files.readString(saved));
+                applyModel(Files.readString(saved));
+                return;
             } catch (IOException | RuntimeException failure) {
                 LOGGER.warn("Could not load the saved model", failure);
             }
@@ -45,12 +52,15 @@ public final class HeadwareClient implements ClientModInitializer {
         try (InputStream stream = HeadwareClient.class
                 .getResourceAsStream("/assets/headware/ears/plain.json")) {
             if (stream == null) {
-                return null;
+                return;
             }
-            return EarModel.parse(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
+            applyModel(new String(stream.readAllBytes(), StandardCharsets.UTF_8));
         } catch (IOException | RuntimeException failure) {
             LOGGER.warn("Could not load the default model", failure);
-            return null;
         }
+    }
+
+    private static void applyModel(String text) {
+        EarState.setModel(EarModel.parse(text), text);
     }
 }

@@ -2,14 +2,17 @@ package com.headware.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.headware.network.RemoteModels;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.world.entity.Entity;
 
 public final class EarRenderLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
     private static final int[][] DIRECTIONS = {
@@ -24,6 +27,7 @@ public final class EarRenderLayer extends RenderLayer<AvatarRenderState, PlayerM
             {{0, 0, 0}, {0, 1, 0}, {1, 1, 0}, {1, 0, 0}},
     };
     private static final float[] SHADE = {0.78F, 0.78F, 0.5F, 1.0F, 0.9F, 0.72F};
+    private static final RenderType RENDER_TYPE = HeadwareRenderTypes.get();
     private final EarConfig config;
 
     public EarRenderLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent,
@@ -48,15 +52,29 @@ public final class EarRenderLayer extends RenderLayer<AvatarRenderState, PlayerM
                 return;
             }
         }
-        EarModel model = EarState.model();
+        EarModel model = modelFor(state);
         if (model == null) {
             return;
         }
         poseStack.pushPose();
         getParentModel().head.translateAndRotate(poseStack);
-        collector.submitCustomGeometry(poseStack, RenderTypes.debugQuads(),
+        collector.submitCustomGeometry(poseStack, RENDER_TYPE,
                 (pose, consumer) -> draw(model, pose, consumer));
         poseStack.popPose();
+    }
+
+    private static EarModel modelFor(AvatarRenderState state) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level != null) {
+            Entity entity = level.getEntity(state.id);
+            if (entity != null) {
+                EarModel shared = RemoteModels.get(entity.getUUID());
+                if (shared != null) {
+                    return shared;
+                }
+            }
+        }
+        return EarState.model();
     }
 
     private static void draw(EarModel model, PoseStack.Pose pose, VertexConsumer consumer) {

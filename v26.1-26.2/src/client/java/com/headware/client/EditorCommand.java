@@ -9,10 +9,6 @@ import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 
-/**
- * Registers {@code /hw} and {@code /hw open}, which open the local ear editor
- * in the system browser.
- */
 final class EditorCommand {
     private static final String OPENED = "message.headware.editor.opened";
     private static final String UNAVAILABLE = "message.headware.editor.unavailable";
@@ -39,8 +35,7 @@ final class EditorCommand {
             return 0;
         }
         URI uri = URI.create(url);
-        // Feedback first: opening the browser is asynchronous and fails silently
-        // inside the game, so the clickable link doubles as the fallback.
+
         source.sendFeedback(Component.translatable(OPENED, link(uri)));
         Util.getPlatform().openUri(uri);
         return 1;

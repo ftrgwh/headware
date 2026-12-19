@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+
 """Serves the Headware editor without launching Minecraft.
 
 The in-game editor is a small HTTP server bundled with the mod. This script
@@ -15,7 +15,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-
 def find_project_root():
     """Locate the mod build root: the checkout with settings.gradle and common/."""
     candidates = [HERE.parent]
@@ -25,16 +24,14 @@ def find_project_root():
             return candidate
     return HERE.parent
 
-
 ROOT = find_project_root()
 WEB_DIRECTORY = ROOT / "common/src/main/resources/assets/headware/web"
 DEFAULT_MODEL = ROOT / "common/src/main/resources/assets/headware/ears/plain.json"
 GAME_CONFIG_DIRECTORIES = [
-    ROOT / "v26.3-26.4/run/config/headware",
-    ROOT / "v26.3-26.4/run-26.3/config/headware",
+    ROOT / "v26.3-26.4.1/run/config/headware",
+    ROOT / "v26.3-26.4.1/run-26.3/config/headware",
     ROOT / "v26.1-26.2/run/config/headware",
 ]
-
 
 def first_existing_file(name):
     for directory in GAME_CONFIG_DIRECTORIES:
@@ -42,7 +39,6 @@ def first_existing_file(name):
         if candidate.is_file():
             return candidate
     return None
-
 
 def default_model_path():
     return first_existing_file("ears.json") or DEFAULT_MODEL
@@ -59,7 +55,6 @@ DEFAULT_SETTINGS = {
     "distance": 64.0,
 }
 
-
 class PreviewServer(ThreadingHTTPServer):
     allow_reuse_address = True
 
@@ -70,11 +65,10 @@ class PreviewServer(ThreadingHTTPServer):
         self.settings = settings
         self.offline = offline
 
-
 class PreviewHandler(BaseHTTPRequestHandler):
     server_version = "EarEditorPreview"
 
-    def do_GET(self):  # noqa: N802 - name required by BaseHTTPRequestHandler
+    def do_GET(self):
         path = self.path.split("?", 1)[0]
         if path == "/api/model":
             self.send_body(200, "application/json", self.model_text().encode("utf-8"))
@@ -85,7 +79,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
         else:
             self.send_file(path)
 
-    def do_PUT(self):  # noqa: N802 - name required by BaseHTTPRequestHandler
+    def do_PUT(self):
         path = self.path.split("?", 1)[0]
         if path == "/api/model":
             if self.server.offline:
@@ -184,16 +178,14 @@ class PreviewHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def log_message(self, format, *args):  # noqa: A002 - signature is fixed
+    def log_message(self, format, *args):
         print(f"{self.address_string()} {format % args}")
-
 
 def display(path):
     try:
         return str(path.relative_to(ROOT))
     except ValueError:
         return str(path)
-
 
 def load_settings():
     settings = dict(DEFAULT_SETTINGS)
@@ -207,7 +199,6 @@ def load_settings():
         except (OSError, ValueError):
             pass
     return settings
-
 
 def serve(port, model_path, no_open, offline, lang):
     source = model_path if model_path.is_file() else DEFAULT_MODEL
@@ -240,7 +231,6 @@ def serve(port, model_path, no_open, offline, lang):
     finally:
         server.server_close()
 
-
 def main():
     parser = argparse.ArgumentParser(
         description="Serves the Headware editor locally, without launching Minecraft.")
@@ -259,7 +249,6 @@ def main():
         model_path = (ROOT / model_path).resolve()
     serve(arguments.port, model_path, arguments.no_open, arguments.offline, arguments.lang)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
